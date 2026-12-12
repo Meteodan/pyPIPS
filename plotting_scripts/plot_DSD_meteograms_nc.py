@@ -61,10 +61,14 @@ parser.add_argument('--plot-end-time', metavar='YYYYmmDDHHMMSS', dest='plot_end_
                     default=None, help='end time for plotting (overrides those in config file)')
 parser.add_argument('--time-dim', dest='time_dim', default='time',
                     help='Name of the time dimension in the netCDF file')
+parser.add_argument('--figsize', dest='figsize', type=float, nargs=2, default=(8, 3),
+                    metavar=('WIDTH', 'HEIGHT'),
+                    help='Figure size in inches (width height)')
 
 args = parser.parse_args()
 
 use_plot_date = args.time_dim != 'relative_time'
+figsize = tuple(args.figsize)
 
 QC_tag = '' if not args.QC_tag else f'_{args.QC_tag}'
 
@@ -344,4 +348,4 @@ for index, parsivel_combined_file in enumerate(parsivel_combined_filelist):
     PIPS_plot_name = \
         f'{PIPS_name}_{deployment_name}_{start_time_string}_{end_time_string}_{DSDtype}{fname_tag}'
     pm.plotDSDmeteograms(PIPS_plot_name, image_dir, axparams, disvars, radvars.copy(),
-                         use_plot_date=use_plot_date)
+                         use_plot_date=use_plot_date, figsize=figsize)

@@ -1558,7 +1558,7 @@ def plotDSDderivedmeteograms(PIPS_index, pc, ib, use_plot_date=True, **PSDderive
 
 
 def plotDSDmeteograms(dis_name, image_dir, axparams, disvars, radvars=None, close_fig=True,
-                      use_plot_date=True):
+                      use_plot_date=True, figsize=(8, 3)):
     """
     Plots one or more meteograms of disdrometer number concentrations vs. diameter bins,
        along with one or more derived variables and optionally radar variables for comparison.
@@ -1572,6 +1572,7 @@ def plotDSDmeteograms(dis_name, image_dir, axparams, disvars, radvars=None, clos
         radvars (dict, optional): Dictionary containing radar variables. Defaults to None.
         close_fig (bool, optional): Whether to close the figure after saving. Defaults to True.
         use_plot_date (bool, optional): Whether to use plot_date instead of plot. Defaults to True.
+        figsize (tuple, optional): The size of the figure. Defaults to (8, 3).
 
     Returns:
         None
@@ -1621,7 +1622,7 @@ def plotDSDmeteograms(dis_name, image_dir, axparams, disvars, radvars=None, clos
             dualpol_rad_var = None
 
         # Create the figure
-        fig = plt.figure(figsize=(8, 3))
+        fig = plt.figure(figsize=figsize)
         ax1 = host_subplot(111)
         fig.autofmt_xdate()
         if dualpol_dis_var.size:
